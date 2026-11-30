@@ -26,11 +26,17 @@ async function loadNotes() {
             deleteBtn.className = 'delete-btn';
             
             deleteBtn.addEventListener('click', async function() {
-                await fetch(`http://127.0.0.1:8000/notes/${note.id}`, {
-                    method: 'DELETE'
-                });
-                loadNotes(); 
-            });
+    // Check the URL: it MUST use note.id
+    const response = await fetch(`http://127.0.0.1:8000/notes/${note.id}`, {
+        method: 'DELETE'
+    });
+    
+    if (response.ok) {
+        loadNotes(); // Refresh the list
+    } else {
+        console.error("Failed to delete note");
+    }
+});
 
             newNote.appendChild(textSpan);
             newNote.appendChild(deleteBtn);
